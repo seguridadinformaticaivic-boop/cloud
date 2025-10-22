@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Almacenamiento en la Nube</title>
+</head>
+<body>
+  <h1>Subir Archivos a la Nube ☁️</h1>
+  <form id="formulario" enctype="multipart/form-data">
+    <input type="file" name="archivo" required>
+    <button type="submit">Subir</button>
+  </form>
+
+  <p id="respuesta"></p>
+
+  <script>
+    const form = document.getElementById('formulario');
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const data = new FormData(form);
+      const resp = await fetch('/upload', { method: 'POST', body: data });
+      const text = await resp.text();
+      document.getElementById('respuesta').innerText = text;
+    });
+  </script>
+</body>
+</html>
